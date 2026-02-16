@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lee's CK Seafood - Mont Belvieu's destination for Gulf Coast flavor. Your Crawfish Headquarters. Best gumbo in the area. Fresh seafood, po'boys, fried seafood platters. Open Tuesday-Sunday, closed Saturday.">
+    <title>Lee's CK Seafood | Mont Belvieu | Your Crawfish Headquarters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1a365d;
+            --sea-green: #2d6a4f;
+            --sand: #faf5e8;
+            --coral: #e63946;
+            --white: #ffffff;
+            --gray-100: #f3f4f6;
+            --gray-600: #4b5563;
+            --gray-900: #111827;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            color: var(--gray-900);
+            background-color: var(--sand);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bitter', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--coral);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #c62b38;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--navy);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--navy);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bitter', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .logo span {
+            color: var(--coral);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            color: var(--white);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--coral);
+        }
+
+        .header-phone {
+            color: var(--white);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-phone:hover {
+            color: var(--coral);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.8)), url('https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 72px);
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: var(--sand);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-value {
+            font-family: 'Bitter', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--sand);
+        }
+
+        /* About */
+        .about {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 4px solid var(--coral);
+            border-radius: 8px;
+            z-index: -1;
+        }
+
+        .about-content h2 {
+            font-size: 40px;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            color: var(--gray-600);
+            margin-bottom: 24px;
+        }
+
+        .features {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--sand);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* Menu */
+        .menu {
+            padding: 100px 0;
+            background-color: var(--sand);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--coral);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            color: var(--navy);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .menu-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .menu-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover .menu-image img {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            padding: 24px;
+        }
+
+        .menu-content h3 {
+            font-size: 22px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .menu-content p {
+            color: var(--gray-600);
+            font-size: 15px;
+        }
+
+        .menu-price {
+            font-family: 'Bitter', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--coral);
+            margin-top: 12px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background-color: var(--navy);
+        }
+
+        .testimonials .section-label {
+            color: var(--coral);
+        }
+
+        .testimonials .section-title {
+            color: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .testimonial {
+            padding: 40px;
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            border-left: 4px solid var(--coral);
+        }
+
+        .testimonial-quote {
+            font-size: 48px;
+            color: var(--coral);
+            line-height: 1;
+            margin-bottom: 16px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            color: var(--white);
+            font-style: italic;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            font-size: 15px;
+            color: var(--sand);
+            font-weight: 600;
+        }
+
+        /* Location & Hours */
+        .location {
+            padding: 100px 0;
+            background-color: var(--white);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .hours-card {
+            background-color: var(--sand);
+            padding: 40px;
+            border-radius: 8px;
+        }
+
+        .hours-card h3 {
+            font-size: 28px;
+            color: var(--navy);
+            margin-bottom: 24px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            font-size: 16px;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list .closed {
+            color: var(--coral);
+            font-weight: 600;
+        }
+
+        .hours-list .today {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .map-container {
+            height: 100%;
+            min-height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--sand);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .contact-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--white);
+            border-radius: 8px;
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .contact-card p {
+            color: var(--gray-600);
+            font-size: 16px;
+        }
+
+        .contact-card a {
+            color: var(--coral);
+            font-weight: 600;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Delivery */
+        .delivery {
+            padding: 80px 0;
+            background-color: var(--navy);
+            text-align: center;
+        }
+
+        .delivery h2 {
+            font-size: 36px;
+            color: var(--white);
+            margin-bottom: 32px;
+        }
+
+        .delivery-platforms {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .platform-btn {
+            padding: 16px 32px;
+            background-color: var(--white);
+            color: var(--navy);
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .platform-btn:hover {
+            background-color: var(--coral);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--gray-900);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            color: var(--gray-600);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a href="#" class="logo">Lee's CK <span>Seafood</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#location">Location</a></li>
+                </ul>
+            </nav>
+            <a href="tel:2815706858" class="header-phone">
+                <span>(281) 570-6858</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Menu">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Your Crawfish Headquarters</h1>
+                <p class="hero-subtitle">Mont Belvieu's destination for Gulf Coast flavor. Fresh seafood, bold seasoning, and portions that satisfy since 2020.</p>
+                <div class="hero-buttons">
+                    <a href="tel:2815706858" class="btn btn-primary">Call to Order</a>
+                    <a href="#location" class="btn btn-secondary">Get Directions</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">4.4★</div>
+                        <div class="stat-label">Google Rating</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">121+</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">Since 2020</div>
+                        <div class="stat-label">Locally Owned</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559742811-822873691df8?w=800&q=80" alt="Louisiana style seafood spread">
+                </div>
+                <div class="about-content">
+                    <h2>Real Gulf Coast Flavor</h2>
+                    <p>Lee's CK Seafood is Mont Belvieu's destination for Gulf Coast flavor—where crawfish season never really ends and the gumbo tastes like Louisiana. Since 2020, we've built a reputation on one simple promise: fresh seafood, bold seasoning, and portions that satisfy.</p>
+                    <p>The "CK" in our name might be a mystery to newcomers, but locals know it stands for quality. From our signature seafood gumbo that customers claim is "better than any seafood restaurant in the area" to our famous fried pickles and Bourdain balls, Lee's is the kind of place where the food speaks louder than the decor.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">🚗</div>
+                            <span>Drive-Thru</span>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🌳</div>
+                            <span>Outdoor Seating</span>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🛵</div>
+                            <span>Delivery</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Menu</span>
+                <h2 class="section-title">Fresh Gulf Coast Favorites</h2>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600&q=80" alt="Seafood Gumbo">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Seafood Gumbo</h3>
+                        <p>Our signature dish. Rich, flavorful gumbo loaded with fresh Gulf seafood. Better than any seafood restaurant in the area.</p>
+                        <div class="menu-price">From $10.99</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=600&q=80" alt="Crawfish">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Crawfish</h3>
+                        <p>Your crawfish headquarters. Seasonal and year-round. Fresh, spicy, and served hot.</p>
+                        <div class="menu-price">Market Price</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=600&q=80" alt="Fried Seafood Platter">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Fried Seafood Platter</h3>
+                        <p>Crispy fried shrimp, catfish, and oysters. Golden brown and served with your choice of sides.</p>
+                        <div class="menu-price">From $16.99</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1583224964978-2257b960c3d3?w=600&q=80" alt="Po'Boy">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Po'Boys</h3>
+                        <p>Classic Louisiana-style sandwiches. Choose from shrimp, catfish, oyster, or roast beef on French bread.</p>
+                        <div class="menu-price">From $12.99</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1589984662646-e7b2e4962f18?w=600&q=80" alt="Appetizer Trio">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Appetizer Trio</h3>
+                        <p>Fried pickles, Bourdain balls, and cheese sticks. Very hot and tasty!</p>
+                        <div class="menu-price">$9.99</div>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-image">
+                        <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=600&q=80" alt="Cajun Sides">
+                    </div>
+                    <div class="menu-content">
+                        <h3>Cajun Sides</h3>
+                        <p>French fries, hush puppies, coleslaw, mac & cheese, and more.</p>
+                        <div class="menu-price">From $3.99</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">What People Say</span>
+                <h2 class="section-title">Customer Reviews</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Gumbo is better than any seafood restaurant in the area.</p>
+                    <p class="testimonial-author">— Yelp Review</p>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Fresh and flavorful! I got the appetizer trio for my meal with fried pickles, Bourdain balls, and cheese sticks. Very hot and tasty! My wife got a medium seafood gumbo and it was very flavorful! Highly recommend and only a few minutes from IH-10.</p>
+                    <p class="testimonial-author">— Restaurantjump Review</p>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I tried the seafood gumbo lunch from here during lunch, and it was great! I just got a medium size and it was the perfect portion for me. It comes with crackers too. The service was great.</p>
+                    <p class="testimonial-author">— MapQuest/Yahoo Review</p>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Lee's CK Seafood is my new favorite seafood restaurant. Good job guys!</p>
+                    <p class="testimonial-author">— Restaurantguru Review</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location" id="location">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Visit Us</span>
+                <h2 class="section-title">Location & Hours</h2>
+            </div>
+            <div class="location-grid">
+                <div class="hours-card">
+                    <h3>Hours</h3>
+                    <ul class="hours-list">
+                        <li><span class="today">Sunday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span>Monday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span>Tuesday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span>Wednesday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span>Thursday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span>Friday</span><span>11:00 AM – 9:00 PM</span></li>
+                        <li><span class="closed">Saturday</span><span class="closed">Closed</span></li>
+                    </ul>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.8!2d-94.88!3d29.85!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x863f1c3c8f0f0f0f%3A0x0!2s9675%20Eagle%20Dr%2C%20Mont%20Belvieu%2C%20TX%2077523!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lee's CK Seafood Location"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Get In Touch</span>
+                <h2 class="section-title">Contact Us</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📍 Address</h3>
+                    <p>9675 Eagle Dr, Ste 101<br>Mont Belvieu, TX 77523</p>
+                    <p style="margin-top: 12px; font-size: 14px;">Near IH-10, just minutes from Baytown</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📞 Phone</h3>
+                    <p><a href="tel:2815706858">(281) 570-6858</a></p>
+                    <p style="margin-top: 12px; font-size: 14px;">Call ahead for quick pickup</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📧 Email</h3>
+                    <p>Order via our delivery partners</p>
+                    <p style="margin-top: 12px; font-size: 14px;">Grubhub • Postmates • DoorDash</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="delivery">
+        <div class="container">
+            <h2>Order Online</h2>
+            <div class="delivery-platforms">
+                <a href="https://www.grubhub.com" target="_blank" rel="noopener" class="platform-btn">Grubhub</a>
+                <a href="https://www.postmates.com" target="_blank" rel="noopener" class="platform-btn">Postmates</a>
+                <a href="https://www.doordash.com" target="_blank" rel="noopener" class="platform-btn">DoorDash</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2024 Lee's CK Seafood. All rights reserved. Locally owned and operated since 2020.</p>
+        </div>
+    </footer>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Lee's CK Seafood",
+        "description": "Mont Belvieu's destination for Gulf Coast flavor. Your Crawfish Headquarters. Fresh seafood, gumbo, fried seafood, po'boys.",
+        "telephone": "+1-281-570-6858",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "9675 Eagle Dr, Ste 101",
+            "addressLocality": "Mont Belvieu",
+            "addressRegion": "TX",
+            "postalCode": "77523",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "29.85",
+            "longitude": "-94.88"
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "11:00",
+                "closes": "21:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "00:00",
+                "closes": "00:00",
+                "isClosed": true
+            }
+        ],
+        "priceRange": "$$",
+        "servesCuisine": ["Seafood", "Cajun", "Louisiana"],
+        "review": {
+            "@type": "Review",
+            "reviewRating": {
+                "@type": "Rating",
+                "ratingValue": "4.4"
+            },
+            "author": {
+                "@type": "Organization",
+                "name": "Restaurantji"
+            }
+        },
+        "url": "https://example.com"
+    }
+    </script>
+</body>
+</html>
